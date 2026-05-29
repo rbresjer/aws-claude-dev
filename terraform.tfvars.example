@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+# Create a REUSABLE Tailscale auth key: https://login.tailscale.com/admin/settings/keys
+tailscale_authkey = "tskey-auth-xxxxxxNOTREAL"
+
+# Optional overrides:
+# region             = "eu-west-1"
+# instance_type      = "t4g.large"
+# tailscale_hostname = "claude-dev"

@@ -1,0 +1,17 @@
+#cloud-config
+write_files:
+  - path: /etc/claude-box.env
+    permissions: '0600'
+    content: |
+      TAILSCALE_AUTHKEY="${tailscale_authkey}"
+      TAILSCALE_HOSTNAME="${tailscale_hostname}"
+      NODE_VERSIONS="${node_versions}"
+      DEFAULT_NODE="${default_node_version}"
+      SWAP_SIZE_GB="${swap_size_gb}"
+  - path: /opt/bootstrap.sh
+    permissions: '0755'
+    encoding: b64
+    content: ${bootstrap_b64}
+
+runcmd:
+  - [ bash, /opt/bootstrap.sh ]
